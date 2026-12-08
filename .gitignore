@@ -8,3 +8,13 @@ hasil/
 rekap/
 app/src/__rubrik__/
 grader/daftar-kelas.json
+
+# Python & Environment Variables
+.env
+venv/
+.venv/
+__pycache__/
+backend/.env
+backend/venv/
+__pycache__/
+*.pyc
