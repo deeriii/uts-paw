@@ -97,3 +97,10 @@ npm run dev
 3. Context: untuk mengelola data koleksi film atau drama, agar bisa diakses oleh berbagai komponen dengan mudah.
 4. Hooks: di dalamnnya terdapat fungsi yang bisa dipakai ulang.
 ```
+## Fitur Asisten AI (Tugas 4)
+
+Halaman **Tambah Tontonan** (`/tambah`) dilengkapi fitur **Asisten AI: Saran Kategori & Ringkasan** melalui endpoint FastAPI `POST /ai/saran-tontonan`.
+
+- **Konfigurasi:** Diatur melalui variabel lingkungan `LLM_MODE`, `LLM_BASE_URL`, `LLM_API_KEY`, dan `LLM_MODEL` di `backend/.env` (lihat `backend/.env.example`).
+- **Validasi & Keamanan:** Masukan dan keluaran AI divalidasi dengan skema Pydantic (`SaranAIIn` dan `SaranAIOut`), dilengkapi *system prompt* anti-*prompt injection*, serta mengembalikan status `502 Bad Gateway` jika layanan AI gagal.
+- **Pengalaman Pengguna:** Menyediakan indikator status memuat, tombol **Batal** (`AbortController`), lencana transparansi **Dibuat AI**, dan opsi menyunting hasil saran sebelum diterapkan ke formulir.
